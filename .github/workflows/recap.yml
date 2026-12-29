@@ -38,6 +38,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
+      - name: Keep the recap's number private
+        run: |
+          job=$(jq -r .inputs.job "$GITHUB_EVENT_PATH")
+          echo "::add-mask::$job"
+          echo "::add-mask::${job#*:}"
       - name: Make recaps
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
